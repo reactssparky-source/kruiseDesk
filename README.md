@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./src-tauri/icons/icon.png" width="120" alt="kruiseDesk logo">
+  <img src="./branding/kruiseDesk_logo.png" width="120" alt="kruiseDesk logo">
 </p>
 
 <h1 align="center">kruiseDesk</h1>
