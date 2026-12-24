@@ -3,7 +3,7 @@ import useDraggable from "../hooks/useDraggable";
 import "./Desktop.css";
 
 function Desktop() {
-  const clockRef = useDraggable();
+  const clockRef = useDraggable("clock");
 
   return (
     <main className="desktop">

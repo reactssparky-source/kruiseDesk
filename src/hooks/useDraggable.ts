@@ -1,5 +1,11 @@
 import { useLayoutEffect, useRef } from "react";
 
+import {
+  loadPosition,
+  savePosition,
+  resetPosition,
+} from "../storage/widgetStorage";
+
 type Drag = {
   id: number;
   startX: number;
@@ -8,7 +14,7 @@ type Drag = {
   originY: number;
 };
 
-export default function useDraggable() {
+export default function useDraggable(id: string) {
   const ref = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -17,7 +23,12 @@ export default function useDraggable() {
     if (!widget || !desk) return;
 
     // The parent centres the widget. Store only the offset from that centre.
-    let x = 0, y = 0, limitX = 0, limitY = 0;
+    const saved = loadPosition(id);
+
+    let x = saved?.x ?? 0;
+    let y = saved?.y ?? 0;
+    let limitX = 0;
+    let limitY = 0;
     let drag: Drag | null = null;
 
     const place = (nextX: number, nextY: number) => {
@@ -35,11 +46,17 @@ export default function useDraggable() {
 
     const finish = (cancel: boolean) => {
       if (!drag) return;
-      const { id, originX, originY } = drag;
+      const { id: pointerId, originX, originY } = drag;
       drag = null;
       widget.removeAttribute("data-moving");
-      if (cancel) place(originX, originY);
-      if (widget.hasPointerCapture(id)) widget.releasePointerCapture(id);
+      if (cancel) {
+        place(originX, originY);
+      } else {
+        savePosition(id, { x, y });
+      }
+      if (widget.hasPointerCapture(pointerId)) {
+        widget.releasePointerCapture(pointerId);
+      }
     };
 
     const move = (event: PointerEvent) => {
@@ -95,6 +112,11 @@ export default function useDraggable() {
         case "Home":       place(0, 0); break;
         default: return;
       }
+      if (event.key === "Home") {
+        resetPosition(id);
+      } else {
+        savePosition(id, { x, y });
+      }
       event.preventDefault();
     }, options);
 
@@ -108,7 +130,7 @@ export default function useDraggable() {
       finish(true);
       widget.style.removeProperty("transform");
     };
-  }, []);
+  }, [id]);
 
   return ref;
 }
