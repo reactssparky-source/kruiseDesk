@@ -1,5 +1,6 @@
 import WidgetContainer from "../components/WidgetContainer/WidgetContainer";
 import Clock from "../widgets/Clock/Clock";
+import Calendar from "../widgets/Calendar/Calendar";
 import "./Desktop.css";
 
 function Desktop() {
@@ -10,6 +11,13 @@ function Desktop() {
         label="Clock. Drag or use arrow keys to move. Home centres the clock."
       >
         <Clock />
+      </WidgetContainer>
+
+      <WidgetContainer
+        id="calendar"
+        label="Calendar. Drag or use arrow keys to move. Home centres the calendar."
+      >
+        <Calendar />
       </WidgetContainer>
     </main>
   );
