@@ -10,7 +10,7 @@ type Drag = {
   originY: number;
 };
 
-export default function useDraggable(id: string) {
+export default function useDraggable(id: string, editing: boolean) {
   const ref = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -39,6 +39,15 @@ export default function useDraggable(id: string) {
         else place(position.x, position.y);
       },
     });
+
+    // Keep the layout observer alive even when movement is locked.
+    if (!editing) {
+      if (document.activeElement === widget) widget.blur();
+      return () => {
+        layout.disconnect();
+        widget.style.removeProperty("transform");
+      };
+    }
 
     const remember = () => {
       const position = { x, y };
@@ -100,7 +109,8 @@ export default function useDraggable(id: string) {
 
     widget.addEventListener("keydown", (event) => {
       if (event.target !== widget) return;
-      if (event.key === "Escape") {
+      if (event.key === "Escape" && drag) {
+        event.preventDefault();
         finish(true);
         return;
       }
@@ -132,7 +142,7 @@ export default function useDraggable(id: string) {
       layout.disconnect();
       widget.style.removeProperty("transform");
     };
-  }, [id]);
+  }, [id, editing]);
 
   return ref;
 }
