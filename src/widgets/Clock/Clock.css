@@ -1,0 +1,35 @@
+.clock {
+  text-align: center;
+  user-select: none;
+  color: #fcf8ea;
+}
+
+.clock h1 {
+  font-size: clamp(64px, 10vw, 160px);
+  font-weight: 300;
+  letter-spacing: -4px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock p {
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 3px;
+  margin-top: 12px;
+  opacity: 0.75;
+}
+
+@media (max-height: 240px), (max-width: 320px) {
+  .clock h1 {
+    font-size: min(28vw, 45vh, 64px);
+    letter-spacing: -0.04em;
+  }
+
+  .clock p {
+    font-size: clamp(12px, 5vw, 16px);
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+    margin-top: 4px;
+  }
+}

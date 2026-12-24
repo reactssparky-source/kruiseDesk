@@ -1,11 +1,8 @@
+import Desktop from "./desktop/Desktop";
 import "./App.css";
 
 function App() {
-  return (
-    <main className="desktop">
-      <h1>kruiseDesk</h1>
-    </main>
-  );
+  return <Desktop />;
 }
 
 export default App;

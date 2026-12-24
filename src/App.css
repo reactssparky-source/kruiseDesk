@@ -1,19 +1,24 @@
+:root {
+  --primary: #f94701;
+  --secondary: #072142;
+  --background: #121212;
+  --text: #fcf8ea;
+
+  font-family: "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--background);
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-body {
-  font-family: "Segoe UI", sans-serif;
-  background: #121212;
-  color: #ffffff;
-}
-
-.desktop {
-  width: 100vw;
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
 }
