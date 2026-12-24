@@ -8,35 +8,3 @@
   overflow: hidden;
   background: var(--background);
 }
-
-.movable {
-  max-width: calc(100% - 24px);
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-  border-radius: 8px;
-}
-
-.movable[data-moving] {
-  cursor: grabbing;
-}
-
-.movable:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 4px;
-}
-
-/* Fit the date when the window is short or narrow. */
-@media (max-height: 240px), (max-width: 320px) {
-  .desktop .clock h1 {
-    font-size: min(28vw, 45vh, 64px);
-    letter-spacing: -0.04em;
-  }
-
-  .desktop .clock p {
-    font-size: clamp(12px, 5vw, 16px);
-    letter-spacing: 0.03em;
-    line-height: 1.2;
-    margin-top: 4px;
-  }
-}
